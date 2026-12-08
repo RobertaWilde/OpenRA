@@ -35,6 +35,11 @@ namespace OpenRA.Mods.Common.Traits
 		[FluentReference]
 		const string InvalidPlayerColor = "notification-invalid-player-color";
 
+		const int MaxCandidateAttempts = 4096;
+		const float HueStep = 0.6180339887498949f;
+		const float SaturationStep = 0.7548776662466927f;
+		const float ValueStep = 0.5698402909980532f;
+
 		[Desc("Minimum and maximum saturation levels that are valid for use.")]
 		public readonly ImmutableArray<float> HsvSaturationRange = [0.3f, 0.95f];
 
@@ -101,16 +106,19 @@ namespace OpenRA.Mods.Common.Traits
 			else
 				return color;
 
-			// Move by expanding from the selected color in both directions by a limited amount circling
-			// around the hue a bunch of times. This method usually returns a color similar to the selected
-			// color and controls the randomness.
-			// Exit after 400 iterations to avoid infinite loops.
-			for (var i = 2; i < 402; i++)
+			// Search a deterministic low-discrepancy sequence instead of random retries. This ensures
+			// that every player receives a color that passes the validation without changing colors
+			// that have already been assigned. The sequence covers the full hue circle and both the
+			// saturation and value ranges, so it remains reliable when many players are present.
+			// Start near the number of occupied player colors to avoid rescanning the prefix when
+			// many players share the same preferred color.
+			var firstCandidate = Math.Clamp(playerColors.Count, 1, MaxCandidateAttempts - 1);
+			for (var i = firstCandidate; i < MaxCandidateAttempts; i++)
 			{
 				color = Color.FromAhsv(
-					hue + (i % 2 == 0 ? -1 : 1) * (i / 2) * 0.1f * (0.2f + random.NextFloat()),
-					OpenRA.Graphics.Util.Lerp(HsvSaturationRange[0], HsvSaturationRange[1], random.NextFloat()),
-					OpenRA.Graphics.Util.Lerp(HsvValueRange[0], HsvValueRange[1], random.NextFloat()));
+					hue + i * HueStep,
+					OpenRA.Graphics.Util.Lerp(HsvSaturationRange[0], HsvSaturationRange[1], (i * SaturationStep) % 1f),
+					OpenRA.Graphics.Util.Lerp(HsvValueRange[0], HsvValueRange[1], (i * ValueStep) % 1f));
 
 				if (!IsInvalidColor(color, terrainColors) && !IsInvalidColor(color, playerColors))
 				{
@@ -119,7 +127,8 @@ namespace OpenRA.Mods.Common.Traits
 				}
 			}
 
-			// Failed to find a solution within a reasonable time: return a random color without any validation
+			// Failed to find a solution within a reasonable time: return a random color without any validation.
+			// This should only be possible when the available color space is almost completely occupied.
 			onError?.Invoke(InvalidPlayerColor);
 			var randomSat = OpenRA.Graphics.Util.Lerp(HsvSaturationRange[0], HsvSaturationRange[1], random.NextFloat());
 			var randomVal = OpenRA.Graphics.Util.Lerp(HsvValueRange[0], HsvValueRange[1], random.NextFloat());
