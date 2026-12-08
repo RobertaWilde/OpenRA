@@ -1,0 +1,24 @@
+{
+  "uid": "73024",
+  "harness": "Codex CLI",
+  "snapshotUrl": "https://github.com/RobertaWilde/libvips/commit/2c290b04d67df9e9546123d2f82815527637b07d",
+  "harnessVersion": "codex-cli 0.167.2",
+  "operatingSystem": "Ubuntu 26.04.1 LTS",
+  "operatingSystemCell": [
+    "MacOS/Linux"
+  ],
+  "outputDirectory": "/home/dev/feedback/uid73024",
+  "wslDistro": "Ubuntu-26.04",
+  "B": {
+    "success": true,
+    "side": "B",
+    "distro": "Ubuntu-26.04",
+    "sessionId": "01a25305-e3a5-7650-b2be-e25646852f4a",
+    "turnId": "01a25305-e3b8-7c12-bd63-5bcab7f85078",
+    "commitSha": "5257b80f759f4a160085abc9bf50cc1396ddfdc4",
+    "commitUrl": "https://github.com/RobertaWilde/libvips/commit/5257b80f759f4a160085abc9bf50cc1396ddfdc4",
+    "remoteBranch": "73024-B",
+    "tracePath": "/home/dev/feedback/uid73024/artifacts/trace.jsonl",
+    "attempts": 1
+  }
+}
