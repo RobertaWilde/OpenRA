@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid82175",
+  "B": "/home/dev/feedback/uid82175",
+  "sha": "53fda86b81b98b51b71d58246b74b9b3a77421ee",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "OpenRA",
+    "repo": "OpenRA",
+    "sha": "53fda86b81b98b51b71d58246b74b9b3a77421ee"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "OpenRA",
+    "cloneUrl": "https://github.com/RobertaWilde/OpenRA.git"
+  },
+  "at": "2026-12-11T20:52:32.655Z"
+}
